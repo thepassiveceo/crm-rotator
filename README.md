@@ -38,7 +38,11 @@ routes, and this app is one of them:
 2. **This app — the free path.** Your CRM and your rotator in one
    Flask app on a free PythonAnywhere account. No custom domain on
    free, and the free site stops after about a month unless you renew
-   it (see "Free-plan limits" below).
+   it (see "Free-plan limits" below). Sign up through the referral
+   link below — signing up through it supports the site at no extra
+   cost to you:
+
+   https://go.thepassive.ceo/pythonanywhere
 
 ## Run locally
 
