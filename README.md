@@ -6,7 +6,7 @@ app).
 
 ## Use it with Muse
 
-This app is built by pasting a prompt into Muse. Download Muse, then
+This app is built by pasting a prompt into Muse. [Download Muse](https://muse.ai/join), then
 click here:
 
 https://thepassive.ceo/prompts/#email-17
