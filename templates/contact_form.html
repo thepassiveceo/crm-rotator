@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Add a person{% endblock %}
+{% block content %}
+<h1>Add a person</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post">
+  <label for="name">Name</label>
+  <input type="text" id="name" name="name">
+  <label for="email">Email *</label>
+  <input type="email" id="email" name="email" required>
+  <label for="phone">Phone</label>
+  <input type="tel" id="phone" name="phone">
+  <label for="source">Source (capture page, solo ad, blog issue…)</label>
+  <input type="text" id="source" name="source">
+  <label for="date_added">Date added</label>
+  <input type="date" id="date_added" name="date_added">
+  <label for="tags">Tags (comma-separated)</label>
+  <input type="text" id="tags" name="tags">
+  <label for="stage">Stage</label>
+  <select id="stage" name="stage">
+    {% for code, label in stages %}
+    <option value="{{ code }}">{{ label }}</option>
+    {% endfor %}
+  </select>
+  <label for="notes">Notes</label>
+  <textarea id="notes" name="notes"></textarea>
+  <p><button class="btn" type="submit">Save person</button> <a class="btn btn-ghost" href="{{ url_for('contacts') }}">Cancel</a></p>
+</form>
+{% endblock %}

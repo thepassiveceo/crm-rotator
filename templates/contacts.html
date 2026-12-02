@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}People{% endblock %}
+{% block content %}
+<h1>People</h1>
+<form method="get" action="{{ url_for('contacts') }}">
+  <div style="display:flex; gap:8px; align-items:end;">
+    <div style="flex:1;">
+      <label for="q">Search name, email, or tag</label>
+      <input type="text" id="q" name="q" value="{{ q }}">
+    </div>
+    <div>
+      <label for="stage">Stage</label>
+      <select id="stage" name="stage">
+        <option value="">All stages</option>
+        {% for code, label in stages %}
+        <option value="{{ code }}" {% if stage == code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn" type="submit">Search</button>
+  </div>
+</form>
+<p><a class="btn" href="{{ url_for('contact_new') }}">Add a person</a></p>
+<table>
+  <tr><th>Name</th><th>Email</th><th>Phone</th><th>Source</th><th>Added</th><th>Tags</th><th>Stage</th></tr>
+  {% for c in rows %}
+  <tr>
+    <td><a href="{{ url_for('contact_detail', contact_id=c.id) }}">{{ c.name or '—' }}</a></td>
+    <td>{{ c.email }}</td>
+    <td>{{ c.phone or '—' }}</td>
+    <td>{{ c.source }}</td>
+    <td>{{ c.date_added }}</td>
+    <td>{% for t in c.tags.split(',') if t.strip() %}<span class="tag">{{ t.strip() }}</span>{% endfor %}</td>
+    <td><span class="stage stage-{{ c.stage }}">{{ stage_labels[c.stage] }}</span></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">No contacts match.</td></tr>
+  {% endfor %}
+</table>
+<p class="muted">{{ rows|length }} shown</p>
+{% endblock %}

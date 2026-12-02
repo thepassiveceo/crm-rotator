@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Rotator{% endblock %}
+{% block content %}
+<h1>Short links</h1>
+<p class="muted">One short code, one or more destinations by weight. Every visit is a 302 to a destination — never a 301, so a swap takes effect for returning visitors. Clicks are counted per destination.</p>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+{% if sample_url %}
+<div class="card">
+  <b>Simulate: /r/{{ sample_code }}</b> would send a visitor to
+  <a href="{{ sample_url }}">{{ sample_url }}</a> right now.
+  <span class="muted">(No click was logged.)</span>
+</div>
+{% endif %}
+{% if sample_error %}
+<p class="error">{{ sample_error }}</p>
+{% endif %}
+
+<div class="card">
+<h2>Simulate a link</h2>
+<form method="get" action="{{ url_for('rotator_simulate') }}">
+  <div style="display:flex; gap:8px; align-items:end;">
+    <div style="flex:1;">
+      <label for="sim-code">Short code</label>
+      <input type="text" id="sim-code" name="code" placeholder="welcome">
+    </div>
+    <button class="btn" type="submit">Simulate</button>
+  </div>
+</form>
+</div>
+
+<div class="card">
+<h2>Create a link</h2>
+<form method="post" action="{{ url_for('rotator_new') }}">
+  <label for="code">Short code</label>
+  <input type="text" id="code" name="code" placeholder="welcome" required>
+  <p class="muted">Lowercase letters, digits, - or _, max 64 characters. The link will be <span class="muted">/r/&lt;code&gt;</span> on your site.</p>
+  <table>
+    <tr><th>Destination URL</th><th>Weight</th></tr>
+    {% for i in range(3) %}
+    <tr>
+      <td><input type="text" name="url" placeholder="https://example.com/page"></td>
+      <td><input type="text" name="weight" placeholder="1" style="width:80px;"></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="muted">Equal weights split visitors evenly. Leave a row blank to skip it; leave a weight blank for 1.</p>
+  <button class="btn" type="submit">Create link</button>
+</form>
+</div>
+
+{% for link in links %}
+<div class="card">
+  <h2>/r/{{ link.code }} — {{ link.total_clicks }} click{{ 's' if link.total_clicks != 1 }}</h2>
+  <table>
+    <tr><th>Destination</th><th>Weight</th><th>Clicks</th></tr>
+    {% for d in link.destinations %}
+    <tr>
+      <td><a href="{{ d.url }}">{{ d.url }}</a></td>
+      <td>{{ d.weight }}</td>
+      <td>
+        {% for c in link.clicks if c.destination == d.url %}{{ c.n }}{% else %}0{% endfor %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <h3>Swap destinations</h3>
+  <form method="post" action="{{ url_for('rotator_edit', code=link.code) }}">
+    <table>
+      <tr><th>Destination URL</th><th>Weight</th></tr>
+      {% for d in link.destinations %}
+      <tr>
+        <td><input type="text" name="url" value="{{ d.url }}"></td>
+        <td><input type="text" name="weight" value="{{ d.weight }}" style="width:80px;"></td>
+      </tr>
+      {% endfor %}
+      <tr>
+        <td><input type="text" name="url" placeholder="https://example.com/new-page"></td>
+        <td><input type="text" name="weight" placeholder="1" style="width:80px;"></td>
+      </tr>
+    </table>
+    <button class="btn" type="submit">Save destinations</button>
+  </form>
+  <form method="post" action="{{ url_for('rotator_delete', code=link.code) }}" style="margin-top:10px;">
+    <button class="btn btn-danger" type="submit" onclick="return confirm('Delete /r/{{ link.code }}? Clicks stay as an audit trail, but the link will stop working.');">Delete link</button>
+  </form>
+</div>
+{% else %}
+<p class="muted">No links yet. Create your first one above.</p>
+{% endfor %}
+{% endblock %}

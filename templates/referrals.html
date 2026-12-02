@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Referrals{% endblock %}
+{% block content %}
+<h1>Referrals</h1>
+<p class="muted">Who signed up under your links, per tool. Counts come from the stack checklists — not from affiliate dashboards.</p>
+{% for item in per_tool %}
+<div class="card">
+  <h2>{{ item.tool }} — {{ item.signed_count }} signed up · {{ item.verified_count }} verified · {{ item.joined_count }} joined the group</h2>
+  {% if item.signed %}
+  <table>
+    <tr><th>Name</th><th>Email</th></tr>
+    {% for c in item.signed %}
+    <tr>
+      <td><a href="{{ url_for('contact_detail', contact_id=c.id) }}">{{ c.name or '—' }}</a></td>
+      <td>{{ c.email }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">Nobody marked signed up for this tool yet.</p>
+  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

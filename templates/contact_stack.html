@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Stack — {{ contact.name or contact.email }}{% endblock %}
+{% block content %}
+<h1>Stack — {{ contact.name or contact.email }}</h1>
+<p class="muted">Tick what this person has done for each of the 10 Business in a Box tools, in order.</p>
+<form method="post">
+  <table class="check">
+    <tr><th>Tool</th><th>Signed up</th><th>Verified</th><th>Joined group</th></tr>
+    {% for tool in tools %}
+    {% set key = tool.replace(' ', '_') %}
+    <tr>
+      <td>{{ tool }}</td>
+      <td><input type="checkbox" name="{{ key }}_signed" {% if stack.get(tool, {}).get('signed_up') %}checked{% endif %}></td>
+      <td><input type="checkbox" name="{{ key }}_verified" {% if stack.get(tool, {}).get('verified') %}checked{% endif %}></td>
+      <td><input type="checkbox" name="{{ key }}_joined" {% if stack.get(tool, {}).get('joined_group') %}checked{% endif %}></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p><button class="btn" type="submit">Save stack</button> <a class="btn btn-ghost" href="{{ url_for('contact_detail', contact_id=contact.id) }}">Cancel</a></p>
+</form>
+{% endblock %}

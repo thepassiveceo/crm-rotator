@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CRM{% endblock %} — CRM &amp; Rotator</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f4f4f2; color: #1a1a1a; }
+  header { background: #111; color: #fff; padding: 12px 20px; }
+  header a { color: #fff; text-decoration: none; margin-right: 18px; }
+  header a:hover { text-decoration: underline; }
+  header .brand { font-weight: 700; margin-right: 26px; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px; }
+  h1 { margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { background: #eee; }
+  a { color: #0b5cad; }
+  .btn { display: inline-block; background: #0b5cad; color: #fff; padding: 8px 14px; border: 0; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 14px; }
+  .btn:hover { background: #094b8a; }
+  .btn-danger { background: #b3261e; }
+  .btn-danger:hover { background: #8f1d17; }
+  .btn-ghost { background: #ddd; color: #111; }
+  .btn-ghost:hover { background: #ccc; }
+  input[type=text], input[type=email], input[type=tel], input[type=date], input[type=password], select, textarea { width: 100%; padding: 8px; border: 1px solid #bbb; border-radius: 4px; font-size: 14px; }
+  textarea { min-height: 80px; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  .error { background: #fdecea; color: #b3261e; border: 1px solid #f5c6c2; padding: 10px; border-radius: 4px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .stat { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 14px; }
+  .stat b { font-size: 28px; display: block; }
+  .muted { color: #666; }
+  .tag { display: inline-block; background: #e8eef7; color: #0b5cad; border-radius: 3px; padding: 1px 6px; font-size: 12px; margin-right: 4px; }
+  .stage { display: inline-block; border-radius: 3px; padding: 1px 8px; font-size: 12px; font-weight: 600; }
+  .stage-new { background: #e8eef7; color: #0b5cad; }
+  .stage-contacted { background: #fff3cd; color: #7a5b00; }
+  .stage-building { background: #e2f3e5; color: #1e6b2e; }
+  .stage-customer { background: #111; color: #fff; }
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .col { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 10px; }
+  .col h3 { margin: 0 0 10px; }
+  .col .item { border-top: 1px solid #eee; padding: 8px 0; }
+  .col .item:first-of-type { border-top: 0; }
+  .inline { display: inline; }
+  .inline select { width: auto; padding: 4px; }
+  .check td { text-align: center; }
+  .check td:first-child { text-align: left; }
+  @media (max-width: 700px) { .cols { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">CRM &amp; Rotator</span>
+  {% if session.get('logged_in') %}
+  <a href="{{ url_for('index') }}">Dashboard</a>
+  <a href="{{ url_for('contacts') }}">People</a>
+  <a href="{{ url_for('pipeline') }}">Pipeline</a>
+  <a href="{{ url_for('referrals') }}">Referrals</a>
+  <a href="{{ url_for('rotator_list') }}">Rotator</a>
+  <a href="{{ url_for('handoffs_view') }}">Handoffs</a>
+  <a href="{{ url_for('logout') }}">Log out</a>
+  {% endif %}
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ contact.name or contact.email }}{% endblock %}
+{% block content %}
+<h1>{{ contact.name or contact.email }}</h1>
+<p>
+  <span class="stage stage-{{ contact.stage }}">{{ stage_labels[contact.stage] }}</span>
+  &nbsp;{{ signed }} of 10 stack tools signed up
+</p>
+<div class="card">
+  <form method="post" action="{{ url_for('contact_edit', contact_id=contact.id) }}">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="{{ contact.name }}">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" value="{{ contact.email }}" required>
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" name="phone" value="{{ contact.phone }}">
+    <label for="source">Source</label>
+    <input type="text" id="source" name="source" value="{{ contact.source }}">
+    <label for="date_added">Date added</label>
+    <input type="date" id="date_added" name="date_added" value="{{ contact.date_added }}">
+    <label for="tags">Tags (comma-separated)</label>
+    <input type="text" id="tags" name="tags" value="{{ contact.tags }}">
+    <label for="stage">Stage</label>
+    <select id="stage" name="stage">
+      {% for code, label in stages %}
+      <option value="{{ code }}" {% if contact.stage == code %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes">{{ contact.notes }}</textarea>
+    <p><button class="btn" type="submit">Save changes</button></p>
+  </form>
+</div>
+<h2>Their stack</h2>
+<div class="card">
+  <table>
+    <tr><th>Tool</th><th>Signed up</th><th>Verified</th><th>Joined group</th></tr>
+    {% for tool in tools %}
+    <tr>
+      <td>{{ tool }}</td>
+      <td>{{ 'Yes' if stack.get(tool, {}).get('signed_up') else 'No' }}</td>
+      <td>{{ 'Yes' if stack.get(tool, {}).get('verified') else 'No' }}</td>
+      <td>{{ 'Yes' if stack.get(tool, {}).get('joined_group') else 'No' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p><a class="btn" href="{{ url_for('contact_stack', contact_id=contact.id) }}">Edit stack checklist</a></p>
+</div>
+<p>
+  <a class="btn btn-ghost" href="{{ url_for('contacts') }}">Back to people</a>
+  <a class="btn btn-danger" href="{{ url_for('contact_delete', contact_id=contact.id) }}">Delete this person</a>
+</p>
+{% endblock %}

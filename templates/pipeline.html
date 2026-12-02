@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Pipeline{% endblock %}
+{% block content %}
+<h1>Pipeline</h1>
+<div class="cols">
+  {% for code, label in stages %}
+  <div class="col">
+    <h3>{{ label }} ({{ columns[code]|length }})</h3>
+    {% for c in columns[code] %}
+    <div class="item">
+      <a href="{{ url_for('contact_detail', contact_id=c.id) }}">{{ c.name or c.email }}</a><br>
+      <span class="muted">{{ c.email }}</span>
+      <form class="inline" method="post" action="{{ url_for('contact_stage', contact_id=c.id) }}">
+        <input type="hidden" name="next" value="{{ url_for('pipeline') }}">
+        <select name="stage" onchange="this.form.submit()">
+          {% for scode, slabel in stages %}
+          <option value="{{ scode }}" {% if c.stage == scode %}selected{% endif %}>{{ slabel }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+    {% else %}
+    <p class="muted">Nobody here yet.</p>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

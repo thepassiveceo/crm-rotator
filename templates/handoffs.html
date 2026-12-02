@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Handoffs{% endblock %}
+{% block content %}
+<h1>Handoffs</h1>
+<p class="muted">Calls where the help-desk agent could not answer, or the caller asked for a human — so it collected a name, a best email, and a question, and promised a follow-up. These are the ones that need you.</p>
+<p class="muted">On the free plan, handoffs live here — you see them when you open the CRM and mark each one handled. Automatic email delivery is the upgrade path: the optional poller (<span class="muted">poll_handoffs.py</span>, run on your own computer) emails each new handoff to you. The free plan does not email handoffs automatically.</p>
+
+{% for r in rows %}
+<div class="card">
+  <h2>{{ r.caller_name or '(name not captured)' }}</h2>
+  <table>
+    <tr><th>Best email</th><td>{{ r.caller_email or '(not captured)' }}</td></tr>
+    <tr><th>Question</th><td>{{ r.caller_question or '(not captured)' }}</td></tr>
+    <tr><th>Summary</th><td>{{ r.summary or '(none)' }}</td></tr>
+    <tr><th>Why it is a handoff</th><td>{{ r.handoff_reason or '—' }}</td></tr>
+    <tr><th>Received</th><td>{{ r.received_at }}</td></tr>
+    <tr><th>Conversation</th><td>{{ r.conversation_id }}</td></tr>
+  </table>
+  {% if r.transcript %}
+  <details>
+    <summary>Transcript</summary>
+    <pre style="white-space:pre-wrap;">{{ r.transcript }}</pre>
+  </details>
+  {% endif %}
+  <form method="post" action="{{ url_for('handoff_mark_handled', handoff_id=r.id) }}" style="margin-top:10px;">
+    <button class="btn" type="submit">Mark handled</button>
+  </form>
+</div>
+{% else %}
+<p class="muted">No pending handoffs. When the help-desk agent's failsafe fires, the caller's name, best email, and question will appear here.</p>
+{% endfor %}
+{% endblock %}
