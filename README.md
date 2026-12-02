@@ -4,6 +4,16 @@ One Flask app, one SQLite database, one login — your own CRM and your
 own short links, on a free PythonAnywhere Beginner account ($0, one web
 app).
 
+## Use it with Muse
+
+This app is built by pasting a prompt into Muse. Download Muse, then
+click here:
+
+https://thepassive.ceo/prompts/#email-17
+
+Copy the prompt and paste it into your Muse chat — it walks you through
+the whole thing, step by step.
+
 ## The two halves
 
 **The CRM** tracks your contacts, their pipeline, their Business in a
@@ -34,6 +44,10 @@ routes, and this app is one of them:
    through it supports the site at no extra cost to you:
 
    https://tpmr.com/i/100446
+
+   Why you need it: the quick way to run short links while you set the
+   app up — your published links point at the rotator, and you re-point
+   them there.
 
 2. **This app — the free path.** Your CRM and your rotator in one
    Flask app on a free PythonAnywhere account. No custom domain on
@@ -80,15 +94,23 @@ you:
 
 https://go.thepassive.ceo/pythonanywhere
 
+Why you need it: it hosts the app — the CRM and the rotator live there.
+
 To sign up for ElevenLabs, use the referral link below — it supports
 the site at no extra cost to you:
 
 https://go.thepassive.ceo/elevenlabs
 
+Why you need it (OPTIONAL): only for the help-desk / AI receptionist
+handoffs — the CRM works without it.
+
 To sign up for Systeme IO, use the referral link below — it supports
 the site at no extra cost to you:
 
 https://go.thepassive.ceo/systeme-io
+
+Why you need it: it holds the contacts the CRM tracks — without it, the
+CRM starts empty.
 
 ## Free-plan limits, stated plainly
 
