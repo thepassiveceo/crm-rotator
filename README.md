@@ -40,7 +40,7 @@ You have two ways to run short links. They are not rivals — they are
 routes, and this app is one of them:
 
 1. **TPM Rotator — the quick start.** A hosted rotator service, free
-   to start. Sign up through the referral link below — signing up
+   to start. Sign up for free through the referral link below — signing up
    through it supports the site at no extra cost to you:
 
    https://tpmr.com/i/100446
@@ -96,7 +96,7 @@ https://go.thepassive.ceo/pythonanywhere
 
 Why you need it: it hosts the app — the CRM and the rotator live there.
 
-To sign up for ElevenLabs, use the referral link below — it supports
+To sign up for ElevenLabs (free), use the referral link below — it supports
 the site at no extra cost to you:
 
 https://go.thepassive.ceo/elevenlabs
@@ -104,7 +104,7 @@ https://go.thepassive.ceo/elevenlabs
 Why you need it (OPTIONAL): only for the help-desk / AI receptionist
 handoffs — the CRM works without it.
 
-To sign up for Systeme IO, use the referral link below — it supports
+To sign up for Systeme IO (free), use the referral link below — it supports
 the site at no extra cost to you:
 
 https://go.thepassive.ceo/systeme-io
