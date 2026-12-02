@@ -9,7 +9,7 @@ app).
 This app is built by pasting a prompt into Muse. [Download Muse](https://muse.ai/join), then
 click here:
 
-https://thepassive.ceo/prompts/#email-17
+https://go.thepassive.ceo/email-17
 
 Copy the prompt and paste it into your Muse chat — it walks you through
 the whole thing, step by step.
