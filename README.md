@@ -21,12 +21,12 @@ out to one or more destinations by weight; every visit is a 302 to a
 destination, and every click is counted. No third-party shortener holds
 your links: the destinations live in your own database, in your own
 account, and you re-point them any time without changing the published
-link. That is what makes it hijack-proof — the same ownership as the
-Cloudflare route, on the free path.
+link. That is what makes it hijack-proof — your links, your database,
+on the free path.
 
-## The three link routes
+## The two link routes
 
-You have three ways to run short links. They are not rivals — they are
+You have two ways to run short links. They are not rivals — they are
 routes, and this app is one of them:
 
 1. **TPM Rotator — the quick start.** A hosted rotator service, free
@@ -35,11 +35,7 @@ routes, and this app is one of them:
 
    https://tpmr.com/i/100446
 
-2. **Cloudflare — the hijack-proof route.** Your own Worker, your own
-   KV namespace, your own click table, your own branded domain. Always
-   on, no monthly renewal, no daily CPU cap. The upgrade path for a
-   branded domain.
-3. **This app — the free path.** Your CRM and your rotator in one
+2. **This app — the free path.** Your CRM and your rotator in one
    Flask app on a free PythonAnywhere account. No custom domain on
    free, and the free site stops after about a month unless you renew
    it (see "Free-plan limits" below).
@@ -98,7 +94,7 @@ rely on it:
    isolation on free.
 3. **No custom domain.** Short links live on
    `<your-username>.pythonanywhere.com/r/<code>`. Custom domains need
-   a paid plan; Cloudflare is the upgrade path for a branded domain.
+   a paid plan.
 4. **No automatic email.** The server cannot send email itself (no
    SMTP on the free plan), and free accounts made recently get no
    scheduled tasks. Handoffs are viewed in the CRM dashboard on free.
