@@ -74,7 +74,17 @@ without checking each step as you go. To sign up for PythonAnywhere,
 use the referral link below — it supports the site at no extra cost to
 you:
 
-https://tpmr.com/i/100887
+https://go.thepassive.ceo/pythonanywhere
+
+To sign up for ElevenLabs, use the referral link below — it supports
+the site at no extra cost to you:
+
+https://go.thepassive.ceo/elevenlabs
+
+To sign up for Systeme IO, use the referral link below — it supports
+the site at no extra cost to you:
+
+https://go.thepassive.ceo/systeme-io
 
 ## Free-plan limits, stated plainly
 

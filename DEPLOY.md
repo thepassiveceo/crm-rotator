@@ -49,7 +49,17 @@ any contacts export (keep it local).
 1. Sign up for a free Beginner account. To sign up, use the referral
    link below — it supports the site at no extra cost to you:
 
-   https://tpmr.com/i/100887
+   https://go.thepassive.ceo/pythonanywhere
+
+   To sign up for ElevenLabs, use the referral link below — it supports
+   the site at no extra cost to you:
+
+   https://go.thepassive.ceo/elevenlabs
+
+   To sign up for Systeme IO, use the referral link below — it supports
+   the site at no extra cost to you:
+
+   https://go.thepassive.ceo/systeme-io
 
 2. Web tab → **Add a new web app** → domain
    `<your-username>.pythonanywhere.com`.
