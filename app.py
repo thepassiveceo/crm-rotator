@@ -8,6 +8,11 @@ on CPU. No secrets in this file: the admin password is set by you on the
 first-run setup page and stored only as a hash; the Flask secret key comes
 from the SECRET_KEY environment variable or a generated file under instance/.
 
+Web push: the app sends a OneSignal web push when a new help-desk handoff
+arrives and when a new contact signs up — configured only by the
+ONESIGNAL_* environment variables (see README.md). A failed push never
+breaks the handoff or the signup.
+
 The CRM half tracks your contacts, their pipeline, their Business in a Box
 stack checklist, and per-tool referral counts. The rotator half serves
 short links from the same app: a code fans out to one or more destinations
@@ -26,6 +31,7 @@ import re
 import secrets
 import sqlite3
 import time
+import urllib.request
 from datetime import date
 from functools import wraps
 
@@ -261,6 +267,113 @@ def get_stack(db, contact_id):
     return {r["tool"]: dict(r) for r in rows}
 
 
+# ---------------------------------------------------------------- OneSignal web push
+
+ONESIGNAL_API_URL = "https://api.onesignal.com/notifications"
+
+
+def _onesignal_config():
+    """OneSignal settings, from the environment. Names only — no values here.
+
+    ONESIGNAL_APP_ID — the OneSignal app ID.
+    ONESIGNAL_REST_API_KEY — the OneSignal REST API key.
+    ONESIGNAL_PLAYER_IDS — comma-separated OneSignal player IDs that get
+        the push. Only these subscriptions are notified — never a broadcast,
+        and never the "Subscribed Users" segment (it does not deliver to
+        fresh subscriptions; player IDs deliver immediately, verified
+        Nov 19, 2026). If unset, no push is sent.
+    ONESIGNAL_URL — optional base URL of this CRM, the tap target for the
+        notification. If unset, the notification carries no URL.
+    """
+    app_id = (os.environ.get("ONESIGNAL_APP_ID") or "").strip()
+    api_key = (os.environ.get("ONESIGNAL_REST_API_KEY") or "").strip()
+    player_ids = [
+        p.strip()
+        for p in (os.environ.get("ONESIGNAL_PLAYER_IDS") or "").split(",")
+        if p.strip()
+    ]
+    base_url = (os.environ.get("ONESIGNAL_URL") or "").strip().rstrip("/")
+    return app_id, api_key, player_ids, base_url
+
+
+def _onesignal_url(path):
+    """Tap target for a notification: the CRM base URL + path, or None."""
+    _app_id, _api_key, _player_ids, base_url = _onesignal_config()
+    return base_url + path if base_url else None
+
+
+def send_onesignal_push(title, message, url=None):
+    """Send one OneSignal web push. Best-effort: never raises.
+
+    Returns True if OneSignal accepted the notification, False otherwise
+    (not configured, no player IDs, network or API failure). A failure is
+    logged and the caller carries on — a failed push must never break a
+    handoff insert or a contact signup.
+    """
+    app_id, api_key, player_ids, _base_url = _onesignal_config()
+    if not app_id or not api_key:
+        app.logger.info(
+            "OneSignal push skipped: ONESIGNAL_APP_ID or "
+            "ONESIGNAL_REST_API_KEY not set"
+        )
+        return False
+    if not player_ids:
+        app.logger.info("OneSignal push skipped: ONESIGNAL_PLAYER_IDS not set")
+        return False
+    payload = {
+        "app_id": app_id,
+        "include_player_ids": player_ids,
+        "headings": {"en": title},
+        "contents": {"en": message},
+    }
+    if url:
+        payload["url"] = url
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(ONESIGNAL_API_URL, data=body, method="POST")
+    req.add_header("Content-Type", "application/json")
+    # Verified Nov 19, 2026 (see the `os` helper): OneSignal accepts
+    # `Authorization: Bearer <key>` on this API; the documented `Key <key>`
+    # scheme 401s on every endpoint.
+    req.add_header("Authorization", "Bearer " + api_key)
+    try:
+        with urllib.request.urlopen(req, timeout=10) as response:
+            response.read()
+        app.logger.info("OneSignal push sent: %s", title)
+        return True
+    except Exception as exc:  # best-effort by design
+        app.logger.warning("OneSignal push failed (%s): %s", title, exc)
+        return False
+
+
+def _notify_handoff(fields):
+    """Push for a newly stored help-desk handoff. Short and factual."""
+    name = (fields.get("caller_name") or "").strip()
+    question = (fields.get("caller_question") or "").strip()
+    if len(question) > 120:
+        question = question[:117] + "..."
+    if question:
+        message = "New handoff from %s: %s" % (name or "a caller", question)
+    else:
+        message = "New handoff from %s — check the CRM." % (name or "a caller")
+    send_onesignal_push(
+        "New help-desk handoff", message, url=_onesignal_url("/handoffs")
+    )
+
+
+def _notify_contact(name, email, contact_id):
+    """Push for a newly stored contact signup. Short and factual."""
+    who = (name or "").strip() or (email or "").strip()
+    if who:
+        message = "New contact signed up: %s." % who
+    else:
+        message = "New contact signed up."
+    send_onesignal_push(
+        "New contact signed up",
+        message,
+        url=_onesignal_url("/contacts/%d" % contact_id),
+    )
+
+
 # ---------------------------------------------------------------- pages
 
 @app.route("/")
@@ -356,6 +469,11 @@ def contact_new():
                     stages=STAGES, contact=None,
                 )
             ensure_stack_rows(db, cur.lastrowid)
+            _notify_contact(
+                (request.form.get("name") or "").strip(),
+                email,
+                cur.lastrowid,
+            )
             return redirect(url_for("contact_detail", contact_id=cur.lastrowid))
     return render_template(
         "contact_form.html", error=error, stages=STAGES, contact=None,
@@ -733,6 +851,8 @@ def webhook_elevenlabs():
         ),
     )
     db.commit()
+    if cur.rowcount == 1 and fields["is_handoff"]:
+        _notify_handoff(fields)
     return jsonify(
         {
             "received": True,

@@ -99,6 +99,18 @@ any contacts export (keep it local).
      the same value (see DEPLOY-HANDOFF.md).
    - `HELPDESK_AGENT_ID` — your ElevenLabs help-desk agent's ID. The
      webhook returns 503 while it is unset.
+   - `ONESIGNAL_APP_ID` — your OneSignal app's ID (web push, optional).
+   - `ONESIGNAL_REST_API_KEY` — your OneSignal REST API key (web push,
+     optional). Create it in the OneSignal dashboard; it is shown once.
+     Never put the value in chat or in any file that ships.
+   - `ONESIGNAL_PLAYER_IDS` — comma-separated OneSignal player IDs that
+     get the push (web push, optional). Only these subscriptions are
+     notified — never a broadcast. Find your IDs in the OneSignal
+     dashboard (Audience → Players). If unset, no push is sent.
+   - `ONESIGNAL_URL` — your CRM's base URL
+     (https://<your-username>.pythonanywhere.com), the notification's
+     tap target (web push, optional). If unset, the notification
+     carries no URL.
    - If the Web tab has NO "Environment variables" section, set them
      inside the WSGI file instead (commented examples are in
      `pythonanywhere_wsgi.py`) — before the `from app import app` line.

@@ -158,3 +158,46 @@ you via your own Gmail (app password required). It only runs while your
 computer is on. Full setup is in DEPLOY-HANDOFF.md. A paid
 PythonAnywhere plan is the other route: scheduled tasks and
 unrestricted internet let the poller run on the server.
+
+## Web push (OneSignal) (optional)
+
+The app can also send you a OneSignal web push when a new help-desk
+handoff arrives and when a new contact signs up. The push is
+best-effort: if OneSignal is not configured, or the send fails, the
+failure is logged and the handoff insert / contact signup carries on
+unaffected.
+
+Set these four environment variables (Web tab → Environment variables,
+or inside the WSGI file if your account has no such section — see
+DEPLOY.md). Names only here — never put a key value in any file:
+
+- `ONESIGNAL_APP_ID` — your OneSignal app's ID.
+- `ONESIGNAL_REST_API_KEY` — your OneSignal REST API key (create it in
+  the OneSignal dashboard; it is shown once — store it in the WSGI
+  file or the Environment variables section, never in chat or in the
+  repo).
+- `ONESIGNAL_PLAYER_IDS` — comma-separated OneSignal player IDs that
+  get the push. Only these subscriptions are notified — never a
+  broadcast, and never the "Subscribed Users" segment (it does not
+  deliver to fresh subscriptions; player IDs deliver immediately).
+  If unset, no push is sent. Find your IDs in the OneSignal dashboard
+  (Audience → Players) — use your own devices' IDs.
+- `ONESIGNAL_URL` — optional base URL of your CRM
+  (https://<your-username>.pythonanywhere.com), the tap target. A
+  handoff push opens /handoffs; a signup push opens the new contact's
+  page. If unset, the notification carries no URL.
+
+The call itself: POST https://api.onesignal.com/notifications with
+`Authorization: Bearer <key>` — the documented `Key <key>` scheme 401s
+on every endpoint. No new dependency: the helper uses only the standard
+library (`urllib.request`).
+
+Local test (no real push is ever sent — the transport is mocked):
+
+```
+python ~/workspace/alfreds-log/blog-builders/job20-onesignal/test_onesignal.py app.py
+```
+
+30 checks: the exact call shape, fail-closed with no player IDs, both
+triggers end-to-end, a failed push never breaking the insert/signup,
+routine calls and duplicate conversations sending no push.
