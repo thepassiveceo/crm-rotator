@@ -305,10 +305,12 @@ def _onesignal_url(path):
 def send_onesignal_push(title, message, url=None):
     """Send one OneSignal web push. Best-effort: never raises.
 
-    Returns True if OneSignal accepted the notification, False otherwise
-    (not configured, no player IDs, network or API failure). A failure is
-    logged and the caller carries on — a failed push must never break a
-    handoff insert or a contact signup.
+    Returns True only if OneSignal accepted the notification: an HTTP 200
+    whose body parses clean with no errors list. False otherwise (not
+    configured, no player IDs, network or API failure, unparseable body,
+    or a non-empty errors list). A failure is logged and the caller
+    carries on — a failed push must never break a handoff insert or a
+    contact signup.
     """
     app_id, api_key, player_ids, _base_url = _onesignal_config()
     if not app_id or not api_key:
@@ -337,12 +339,32 @@ def send_onesignal_push(title, message, url=None):
     req.add_header("Authorization", "Bearer " + api_key)
     try:
         with urllib.request.urlopen(req, timeout=10) as response:
-            response.read()
-        app.logger.info("OneSignal push sent: %s", title)
-        return True
+            raw = response.read()
     except Exception as exc:  # best-effort by design
         app.logger.warning("OneSignal push failed (%s): %s", title, exc)
         return False
+    # OneSignal answers HTTP 200 even when nothing was delivered — the
+    # response body carries an errors list in that case (seen when the
+    # player IDs held the user-level ID instead of the Subscription ID).
+    # Only a body that parses clean with no errors counts as sent.
+    try:
+        body = json.loads(raw.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        app.logger.warning(
+            "OneSignal push failed (%s): unparseable response", title
+        )
+        return False
+    if not isinstance(body, dict):
+        app.logger.warning(
+            "OneSignal push failed (%s): unexpected response shape", title
+        )
+        return False
+    errors = body.get("errors") or []
+    if errors:
+        app.logger.warning("OneSignal push rejected (%s): %s", title, errors)
+        return False
+    app.logger.info("OneSignal push sent: %s", title)
+    return True
 
 
 def _notify_handoff(fields):
