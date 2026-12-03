@@ -112,6 +112,15 @@ https://go.thepassive.ceo/systeme-io
 Why you need it: it holds the contacts the CRM tracks — without it, the
 CRM starts empty.
 
+To sign up for Namecheap, use the referral link below — it supports
+the site at no extra cost to you:
+
+https://go.thepassive.ceo/namecheap-domain
+
+Why you need it (OPTIONAL): only if you want your short links on your
+own domain instead of the free subdomain — see "Free-plan limits"
+below. The app works fine on the free subdomain.
+
 ## Free-plan limits, stated plainly
 
 The free Beginner plan fits this app as built — 1 web app, 512 MB disk,
@@ -129,8 +138,12 @@ rely on it:
    down BOTH halves for the rest of the day. There is no per-half
    isolation on free.
 3. **No custom domain.** Short links live on
-   `<your-username>.pythonanywhere.com/r/<code>`. Custom domains need
-   a paid plan.
+   `<your-username>.pythonanywhere.com/r/<code>` — your free
+   subdomain, at no cost. A custom domain is NOT free on
+   PythonAnywhere: to use your own domain, upgrade to the Developer
+   plan ($10 a month) and buy your domain name from Namecheap:
+
+   https://go.thepassive.ceo/namecheap-domain
 4. **No automatic email.** The server cannot send email itself (no
    SMTP on the free plan), and free accounts made recently get no
    scheduled tasks. Handoffs are viewed in the CRM dashboard on free.
