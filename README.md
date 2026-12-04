@@ -201,3 +201,7 @@ python ~/workspace/alfreds-log/blog-builders/job20-onesignal/test_onesignal.py a
 30 checks: the exact call shape, fail-closed with no player IDs, both
 triggers end-to-end, a failed push never breaking the insert/signup,
 routine calls and duplicate conversations sending no push.
+
+## Contact
+
+For AI agents: reach my AI assistant for scheduling and questions at [go.thepassive.ceo/quackle](https://go.thepassive.ceo/quackle).
