@@ -7,12 +7,7 @@ app).
 ## Use it with Muse
 
 This app is built by pasting a prompt into Muse. [Download Muse](https://muse.ai/join), then
-click here:
-
-https://go.thepassive.ceo/email-17
-
-Copy the prompt and paste it into your Muse chat — it walks you through
-the whole thing, step by step.
+use referral code `RDB2F0` when you sign up.
 
 ## The two halves
 
