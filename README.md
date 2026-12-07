@@ -4,11 +4,6 @@ One Flask app, one SQLite database, one login — your own CRM and your
 own short links, on a free PythonAnywhere Beginner account ($0, one web
 app).
 
-## Use it with Muse
-
-This app is built by pasting a prompt into Muse. [Download Muse](https://muse.ai/join), then
-use referral code `RDB2F0` when you sign up.
-
 ## The two halves
 
 **The CRM** tracks your contacts, their pipeline, their Business in a
